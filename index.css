@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+
+    /* Cyberpunk Dark Theme Palette */
+    --background: 240 11% 5%;
+    --foreground: 180 100% 50%; /* Neon Cyan base text */
+    
+    --card: 240 10% 8%;
+    --card-foreground: 180 100% 50%;
+    
+    --popover: 240 10% 8%;
+    --popover-foreground: 180 100% 50%;
+    
+    --primary: 300 100% 50%; /* Neon Magenta */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 180 100% 50%; /* Neon Cyan */
+    --secondary-foreground: 240 11% 5%;
+    
+    --muted: 240 10% 12%;
+    --muted-foreground: 180 50% 40%;
+    
+    --accent: 120 100% 50%; /* Neon Green */
+    --accent-foreground: 240 11% 5%;
+    
+    --destructive: 0 100% 50%; /* Neon Red */
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 39 100% 50%; /* Neon Orange/Yellow */
+    
+    --border: 180 100% 50%; /* Cyan borders */
+    --input: 240 10% 12%;
+    --ring: 300 100% 50%;
+    
+    --radius: 0.25rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased min-h-screen selection:bg-primary selection:text-white;
+    font-family: var(--font-display);
+    /* Cyberpunk Grid Background */
+    background-image: 
+      linear-gradient(to right, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-widest uppercase;
+  }
+}
+
+@layer utilities {
+  .neon-border-cyan {
+    box-shadow: 0 0 10px hsla(180, 100%, 50%, 0.2), inset 0 0 10px hsla(180, 100%, 50%, 0.1);
+    border: 1px solid hsla(180, 100%, 50%, 0.5);
+  }
+  
+  .neon-border-magenta {
+    box-shadow: 0 0 10px hsla(300, 100%, 50%, 0.2), inset 0 0 10px hsla(300, 100%, 50%, 0.1);
+    border: 1px solid hsla(300, 100%, 50%, 0.5);
+  }
+
+  .neon-border-green {
+    box-shadow: 0 0 10px hsla(120, 100%, 50%, 0.2), inset 0 0 10px hsla(120, 100%, 50%, 0.1);
+    border: 1px solid hsla(120, 100%, 50%, 0.5);
+  }
+
+  .neon-border-red {
+    box-shadow: 0 0 15px hsla(0, 100%, 50%, 0.3), inset 0 0 15px hsla(0, 100%, 50%, 0.15);
+    border: 1px solid hsla(0, 100%, 50%, 0.8);
+  }
+
+  .neon-text-cyan {
+    text-shadow: 0 0 5px hsla(180, 100%, 50%, 0.5), 0 0 15px hsla(180, 100%, 50%, 0.3);
+  }
+
+  .neon-text-magenta {
+    text-shadow: 0 0 5px hsla(300, 100%, 50%, 0.5), 0 0 15px hsla(300, 100%, 50%, 0.3);
+  }
+
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .scanline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 255, 255, 0.2) 10%,
+      transparent 100%
+    );
+    opacity: 0.1;
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .glitch-effect {
+    animation: glitch 2s linear infinite;
+  }
+
+  @keyframes glitch {
+    2%, 64% { transform: translate(2px, 0) skew(0deg); }
+    4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+    62% { transform: translate(0, 0) skew(5deg); }
+  }
+}
